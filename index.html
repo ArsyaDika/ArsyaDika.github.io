@@ -1,100 +1,127 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arsya Dika · GIS Analyst & WebGIS Developer</title>
-<meta name="description" content="Portfolio Arsya Dika: analisis spasial, WebGIS, dan otomasi geoprocessing, dengan latar belakang pertanian.">
-<meta property="og:title" content="Arsya Dika · GIS Analyst & WebGIS Developer">
-<meta property="og:description" content="Analisis spasial, WebGIS, dan otomasi geoprocessing.">
-<meta property="og:image" content="assets/img/sppg-webgis.jpg">
+<title>Arsya Dika · Spatial data for land, climate and public services</title>
+<meta name="description" content="Portfolio of Arsya Dika: interactive maps, spatial analysis and automated workflows for agriculture, climate and public services.">
+<meta property="og:title" content="Arsya Dika · Where the land meets the decision">
+<meta property="og:description" content="Interactive maps, spatial analysis and automated workflows for agriculture, climate and public services.">
+<meta property="og:image" content="assets/img/carbon-dashboard.jpg">
+<meta name="theme-color" content="#2f4247">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <link href="assets/style.css" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 
 <body>
+<a class="skip" href="#work">Skip to content</a>
 
-<header class="nav">
+<header class="nav" id="nav">
   <a href="#top" class="brand">Arsya Dika</a>
-  <nav>
-    <a href="#about">Tentang</a>
-    <a href="#webmap">Peta</a>
-    <a href="#projects">Proyek</a>
-    <a href="#automation">Otomasi</a>
-    <a href="#contact">Kontak</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#map">Map</a>
+    <a href="#about">About</a>
+    <a href="#method">Method</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main id="top">
 
-<section class="hero">
-  <p class="eyebrow">GIS Analyst · WebGIS Developer</p>
-  <h1>Memetakan pertanyaan nyata, dari lahan pertanian sampai layanan kota.</h1>
-  <p class="lead">Saya menggabungkan latar belakang pertanian dengan analisis spasial, peta web interaktif, dan otomasi Python untuk membantu keputusan berbasis lokasi.</p>
-  <div class="cta">
-    <a class="btn primary" href="#projects">Lihat proyek</a>
-    <a class="btn" href="https://github.com/ArsyaDika" target="_blank" rel="noopener">GitHub</a>
+<section class="hero" id="hero">
+  <canvas id="terrain" aria-hidden="true"></canvas>
+  <!-- Hero video: assets/video/hero.mp4 (muted, about 3 MB). On Data Saver or reduced motion the still poster is shown instead,
+       and the animated terrain stays underneath as the fallback if the video cannot load. -->
+  <video id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg" aria-hidden="true" data-src="assets/video/hero.mp4"></video>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="eyebrow rise">Arsya Dika</p>
+    <h1 class="rise" style="--d:.1s">Where the land meets the decision.</h1>
+    <p class="lead rise" style="--d:.25s">From rice fields to city services: spatial data you can see, question and act on.</p>
+    <div class="cta rise" style="--d:.4s">
+      <a class="btn solid" href="#work">See the work</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <button class="vtoggle" id="vtoggle" type="button" aria-label="Pause background video" hidden>Pause</button>
+</section>
+
+<section id="work" class="section">
+  <canvas id="contours" class="contours" aria-hidden="true"></canvas>
+  <p class="label">Selected work</p>
+  <h2>Four projects, one habit: start with the question</h2>
+  <div id="featured" class="featured"></div>
+</section>
+
+<section id="map" class="section tint">
+  <div class="inner">
+    <p class="label">Project map</p>
+    <h2>Where the work happens</h2>
+    <p class="muted">Select a point to jump to its project.</p>
+    <div id="mapbox" class="map" role="region" aria-label="Map of project locations"></div>
+    <p class="map-note" id="mapnote" hidden>The online basemap is unavailable, so a simplified land outline is shown. The project points are unchanged.</p>
   </div>
 </section>
 
 <section id="about" class="section">
-  <p class="label">Tentang</p>
+  <p class="label">About</p>
   <div class="about">
     <div>
-      <h2>Dari agronomi ke data spasial</h2>
-      <p>Latar belakang saya di bidang pertanian membuat saya terbiasa berpikir tentang lahan, iklim, dan sumber daya. Lewat bootcamp WebGIS Developer dan studi Data Analytics, saya mempelajari cara menjawab pertanyaan seperti itu dengan data: dari geoprocessing di QGIS dan ArcGIS Pro, analisis dengan GeoPandas, sampai dashboard interaktif dengan MapLibre.</p>
-      <p>Fokus saya sekarang adalah keberlanjutan dan pertanian, misalnya memetakan emisi dari budidaya padi, serta analisis keterjangkauan layanan publik.</p>
-    </div>
-    <ul class="skills">
+      <h2>From the field to the map</h2>
+      <p class="bio">I'm Arsya Dika, a sustainability enthusiast who turns spatial data into decisions that organizations and communities can act on. My roots are in agriculture, so I begin with the land: how it is used, what it emits, and who can reach what. Along the way I have learned to turn raw spatial data into dashboards, analyses, and automated workflows that anyone can rerun. Most recently, I built a dashboard tracking rice-field emissions across 39 villages in Java. I'd love to work with teams in sustainability, agriculture, and public services.</p>
+      <p class="muted">I trained through a WebGIS bootcamp and data analytics studies, and I keep learning by building projects like the ones above.</p>
+      <ul class="skills">
       <li><b>Desktop GIS</b>QGIS, ArcGIS Pro</li>
-      <li><b>WebGIS</b>MapLibre GL JS, Turf.js, Chart.js</li>
+      <li><b>Web mapping</b>MapLibre GL JS, Turf.js, Chart.js</li>
       <li><b>Python</b>GeoPandas, Shapely, pandas, Folium</li>
-      <li><b>Data & API</b>OpenStreetMap, OpenRouteService, MAPID, WFS</li>
-      <li><b>Otomasi</b>GitHub Actions, script Python</li>
+      <li><b>Data and APIs</b>OpenStreetMap, OpenRouteService, MAPID, WFS</li>
+      <li><b>Automation</b>GitHub Actions, Python scripts</li>
     </ul>
+    </div>
+    <figure class="portrait"><img src="assets/img/arsya-dika.jpg" alt="Arsya Dika standing in front of a highland lake and hills" width="960" height="1184" loading="lazy"></figure>
   </div>
-  <p class="publication"><b>Publikasi:</b> The Assessment of Soil Quality and Earthworms as Bioindicators in the Alas Bromo Education Forest, Central Java, Indonesia. <i>International Journal of Advanced Science, Engineering and Information Technology</i>, 13(2), 2023 (penulis bersama, ke-3 dari 6). DOI: <a href="https://doi.org/10.18517/ijaseit.13.2.18398" target="_blank" rel="noopener">10.18517/ijaseit.13.2.18398</a></p>
 </section>
 
-<section id="webmap" class="section">
-  <p class="label">Peta proyek</p>
-  <h2>Lokasi studi kasus</h2>
-  <p class="muted">Klik titik untuk membuka proyeknya.</p>
-  <div id="map" class="map"></div>
+<section id="method" class="section tint">
+  <div class="inner">
+    <p class="label">Method</p>
+    <h2>Scripts and workflows</h2>
+    <p class="muted">Repeated work becomes a script, so an analysis can run again when the data changes.</p>
+    <div class="grid three" id="automation-list"></div>
+  </div>
 </section>
 
-<section id="projects" class="section">
-  <p class="label">Proyek</p>
-  <h2>Studi kasus</h2>
+<section id="archive" class="section">
+  <p class="label">Archive</p>
+  <h2>All projects</h2>
   <div class="filters" id="filters"></div>
   <div class="grid" id="project-list"></div>
 </section>
 
-<section id="automation" class="section">
-  <p class="label">Otomasi</p>
-  <h2>Script dan workflow</h2>
-  <p class="muted">Pekerjaan berulang saya ubah menjadi script, supaya analisis bisa dijalankan ulang ketika datanya berubah.</p>
-  <div class="grid three" id="automation-list"></div>
-</section>
-
 <section id="contact" class="section contact">
-  <p class="label">Kontak</p>
-  <h2>Mari berdiskusi</h2>
-  <p>Terbuka untuk peran GIS Analyst, WebGIS Developer, dan proyek pemetaan pertanian atau keberlanjutan.</p>
-  <div class="cta">
-    <a class="btn primary" href="mailto:arsyadika25@gmail.com">arsyadika25@gmail.com</a>
-    <a class="btn" href="https://github.com/ArsyaDika" target="_blank" rel="noopener">github.com/ArsyaDika</a>
+  <div class="inner">
+    <p class="label">Contact</p>
+    <h2>Let's talk</h2>
+    <p>Open to roles and collaborations in sustainability, agriculture and public-service mapping.</p>
+    <div class="cta">
+      <a class="btn solid" href="mailto:arsyadika25@gmail.com">arsyadika25@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/arsya-dika/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ArsyaDika" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </div>
 </section>
 
 </main>
 
 <footer class="footer">
-  © <span id="year"></span> Arsya Dika · Basemap © OpenStreetMap contributors, OpenFreeMap
+  © <span id="year"></span> Arsya Dika · Basemap © OpenStreetMap contributors, OpenFreeMap · Fallback outline: Natural Earth
 </footer>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>

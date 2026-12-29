@@ -13,6 +13,20 @@
 #   tier      : featured (top section, in this order) | archive (the "All projects" grid)
 #   links     : repo, demo, report (optional)
 
+- id: carbon-rice
+  title: Rice Emissions Dashboard
+  question: How much greenhouse gas does paddy cultivation emit, and how far do new farming practices reduce it?
+  summary: An interactive map and dashboard for 1,267 farmers across 1,132 ha, from April 2024 to March 2026. Actual emissions are 4.93 tCO2e/ha against a baseline of 7.66, a reduction of about 36%. The data is processed in Python and published as a static site.
+  category: WebGIS
+  tools: [MapLibre GL JS, Chart.js, Python, GeoJSON, GitHub Pages]
+  stats: ["1,267 farmers", "1,132 ha", "36% lower than baseline"]
+  image: assets/img/carbon-dashboard.jpg
+  location: [109.6, -7.4]
+  tier: featured
+  links:
+    demo: https://arsyadika.github.io/Carbon-Emissions-Dashboard/
+    repo: https://github.com/ArsyaDika/Carbon-Emissions-Dashboard
+
 - id: co2-emissions
   title: World and Indonesia CO2 Emissions
   question: What drives CO2 emissions, where is Indonesia heading, and what would a 2030 target take?
@@ -38,32 +52,6 @@
   links:
     demo: https://arsyadika.github.io/football-player-scout/
     repo: https://github.com/ArsyaDika/football-player-scout
-
-- id: carbon-rice
-  title: Rice Emissions Dashboard
-  question: How much greenhouse gas does paddy cultivation emit, and how far do new farming practices reduce it?
-  summary: An interactive map and dashboard for 1,267 farmers across 1,132 ha, from April 2024 to March 2026. Actual emissions are 4.93 tCO2e/ha against a baseline of 7.66, a reduction of about 36%. The data is processed in Python and published as a static site.
-  category: WebGIS
-  tools: [MapLibre GL JS, Chart.js, Python, GeoJSON, GitHub Pages]
-  stats: ["1,267 farmers", "1,132 ha", "36% lower than baseline"]
-  image: assets/img/carbon-dashboard.jpg
-  location: [109.6, -7.4]
-  tier: featured
-  links:
-    demo: https://arsyadika.github.io/Carbon-Emissions-Dashboard/
-    repo: https://github.com/ArsyaDika/Carbon-Emissions-Dashboard
-
-- id: earthquake-hazard
-  title: Global Earthquake Hazard Scoring
-  question: How can earthquake hazard be grouped into clear classes from magnitude, depth and frequency?
-  summary: 100 km buffer zones, three classified parameters, and a total score from 3 to 9 that sorts every zone into low, medium or high hazard. The method is simple enough to explain in one sentence.
-  category: Python
-  tools: [Python, GeoPandas, Matplotlib]
-  stats: ["100 km zones", "3 parameters", "Score 3 to 9"]
-  image: assets/img/gempa.jpg
-  tier: featured
-  links:
-    repo: https://github.com/ArsyaDika/global-earthquake-hazard-scoring
 
 - id: sppg-semarang
   title: SPPG Service Reach in Semarang
@@ -91,6 +79,18 @@
   tier: featured
   links:
     repo: https://github.com/ArsyaDika/Arsya-Dika_Location-Analytics-Part-2_Task-3
+
+- id: earthquake-hazard
+  title: Global Earthquake Hazard Scoring
+  question: How can earthquake hazard be grouped into clear classes from magnitude, depth and frequency?
+  summary: 100 km buffer zones, three classified parameters, and a total score from 3 to 9 that sorts every zone into low, medium or high hazard. The method is simple enough to explain in one sentence.
+  category: Python
+  tools: [Python, GeoPandas, Matplotlib]
+  stats: ["100 km zones", "3 parameters", "Score 3 to 9"]
+  image: assets/img/gempa.jpg
+  tier: archive
+  links:
+    repo: https://github.com/ArsyaDika/global-earthquake-hazard-scoring
 
 - id: faskes-qgis
   title: Areas Without Healthcare Coverage

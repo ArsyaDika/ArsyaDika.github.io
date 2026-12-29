@@ -13,6 +13,32 @@
 #   tier      : featured (top section, in this order) | archive (the "All projects" grid)
 #   links     : repo, demo, report (optional)
 
+- id: co2-emissions
+  title: World and Indonesia CO2 Emissions
+  question: What drives CO2 emissions, where is Indonesia heading, and what would a 2030 target take?
+  summary: An interactive dashboard on 1990-2024 data that moves from what happened to why, what may come next and what to do. It breaks changes into four driving forces, tests its own forecasts on years it had not seen (typical miss 9.2%), and compares Indonesia with its official 2030 pledge. English and Indonesian.
+  category: Data Analysis
+  tools: [JavaScript, Python, Our World in Data, Climate Watch, GitHub Pages]
+  stats: ["1990-2024", "4 driving forces", "9.2% typical forecast miss"]
+  image: assets/img/co2-emissions.jpg
+  tier: featured
+  links:
+    demo: https://arsyadika.github.io/co2-emissions-world-indonesia/
+    repo: https://github.com/ArsyaDika/co2-emissions-world-indonesia
+
+- id: football-scout
+  title: Football Player Scout
+  question: Which players pass a club's own elimination tests, and do the measures actually capture what teams need?
+  summary: A scouting tool built on real per-90 statistics and Transfermarkt data. Pick a position and a club, set your own tests and read the finalists. A backtest on 51 real Big-5 moves shows that player quality matters more than fit with the club's style.
+  category: Data Analysis
+  tools: [JavaScript, Python, SQLite, FBref, Transfermarkt, GitHub Pages]
+  stats: ["Real stats only", "51 backtested moves", "Tests you set"]
+  image: assets/img/football-scout.jpg
+  tier: featured
+  links:
+    demo: https://arsyadika.github.io/football-player-scout/
+    repo: https://github.com/ArsyaDika/football-player-scout
+
 - id: carbon-rice
   title: Rice Emissions Dashboard
   question: How much greenhouse gas does paddy cultivation emit, and how far do new farming practices reduce it?
